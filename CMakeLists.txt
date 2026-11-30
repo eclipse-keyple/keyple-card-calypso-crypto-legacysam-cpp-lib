@@ -13,7 +13,7 @@
 
 CMAKE_MINIMUM_REQUIRED(VERSION 3.5)
 PROJECT(KeypleCardCalypsoCryptoLegacySamCppLib
-        VERSION 1.0.1
+        VERSION 1.0.2
         LANGUAGES C CXX)
 
 SET(CMAKE_MACOSX_RPATH 1)
