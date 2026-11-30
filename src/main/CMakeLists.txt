@@ -15,11 +15,12 @@ SET(LIBRARY_NAME keyplecardcalypsocryptolegacysamcpplib)
 
 SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -DKEYPLECARDCALYPSOCRYPTOLEGACYSAM_EXPORT")
 
-# Include deps
-INCLUDE("CMakeLists.txt.keyple-card-generic")
-INCLUDE("CMakeLists.txt.keypop-calypso-card")
-INCLUDE("CMakeLists.txt.keypop-calypso-crypto-legacysam")
-INCLUDE("CMakeLists.txt.keypop-calypso-crypto-symmetric")
+# Dependencies are supplied by Conan (requires) via CMakeDeps
+FIND_PACKAGE(keyple-card-generic-cpp-lib REQUIRED CONFIG)
+FIND_PACKAGE(keypop-calypso-card-cpp-api REQUIRED CONFIG)
+FIND_PACKAGE(keypop-calypso-crypto-legacysam-cpp-api REQUIRED CONFIG)
+FIND_PACKAGE(keypop-calypso-crypto-symmetric-cpp-api REQUIRED CONFIG)
+FIND_PACKAGE(keyple-util-cpp-lib REQUIRED CONFIG)
 
 ADD_LIBRARY(
 
@@ -101,6 +102,7 @@ TARGET_LINK_LIBRARIES(
     Keypop::Calypso::Card
     Keypop::Calypso::Crypto::LegacySam
     Keypop::Calypso::Crypto::Symmetric
+    Keyple::Util
 )
 
 ADD_LIBRARY(
@@ -110,4 +112,20 @@ ADD_LIBRARY(
     ALIAS
 
     ${LIBRARY_NAME}
+)
+
+INSTALL(
+
+    TARGETS ${LIBRARY_NAME}
+
+    LIBRARY DESTINATION lib
+    ARCHIVE DESTINATION lib
+    RUNTIME DESTINATION bin
+)
+
+INSTALL(
+
+    DIRECTORY ${PROJECT_SOURCE_DIR}/include/
+
+    DESTINATION include
 )
